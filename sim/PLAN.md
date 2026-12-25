@@ -1,0 +1,65 @@
+# The Hollow — sim harness & 1.11.0 notes
+
+The pack source is recovered every reset from the newest `The-Hollow-*.mcaddon` in the
+repo root (unzip into `/home/user/hollowkit/pack`). Everything that must survive a reset
+lives here in `sim/`:
+
+- `mock/server.js`, `mock/server-ui.js` — stateful mocks of `@minecraft/server(-ui)`:
+  lazy event buses, block/entity/player bags, pack-scanned registries, a tick loop that
+  dispatches block `onTick`/`onStepOn`, and recorders for particles/sounds/forms.
+- `setup.mjs` — writes `hollowkit/package.json` (`{"type":"module"}`) and node_modules
+  stubs re-exporting the mocks. Run once after unpacking.
+- `gen111.py` — generates the 28 defence blocks of 1.11.0 (BP defs, recipes, textures,
+  lang, atlas entries) into the pack. Idempotent.
+- `k_pack.py` — bumps manifests to the `VERSION` in `constants.js` and writes
+  `The-Hollow-<version>.mcaddon` + `The hollow.zip` to the repo root
+  (fixed timestamps, level-9 deflate, no directory entries).
+
+Run the tests:
+
+```
+node sim/setup.mjs
+node sim/load.mjs      # boot, component registration, registry counts (213 blocks)
+node sim/aegis.mjs     # dome rises for a rebel, rests under hollow:quiet, rises again
+node sim/defences.mjs  # turret/ward/trap behaviour, cleansing font, chain shot, resting order
+node sim/veil.mjs      # effect strip on Hollow entry, restore on exit, King exempt
+```
+
+Behaviour tests set `mock.noGeneration = true` so the generator does not pave over
+hand-placed blocks (in game those chunks are already generated).
+
+## 1.11.0 (this build)
+
+- **Bug fixed:** 1.10.0 shipped without ever calling `registerDefences(blocks)`, so all
+  19 defence components stayed unregistered in game. `registerBulwark` now calls it.
+- **The Veil** (`scripts/veil.js`): entering the Hollow stores and removes a player's
+  effects (player dynamic property `hollow:veiled_effects`); time inside counts against
+  their length; leaving restores what remains. Effects gained inside keep working.
+  The King (`LILMONKA26`, `isKing`) is exempt — he is fine.
+- **28 new defence blocks** (handlers in `scripts/defences.js`): five featured
+  protections (storm_spire chain turret, marksman_lantern marking turret,
+  cleansing_font, caltrop_den burst trap, dawn_shrine), twenty court defences
+  (one of each stands in the Imperial Court blueprint in `grand.js`), and three
+  Hollow defences (void_spire, hush_ward, soul_trap — placed at portal plazas
+  by `furnishHub`, hub version bumped to 5 so old plazas get them).
+- Pack totals: 213 blocks, 344 item types, 252 recipes, 119 entities.
+
+## 1.12.0
+
+- **Bodyguard, rebuilt** (`king.js`, `garrison.js`, `sim/gen112.py`): up to **40** guards.
+  Presets in the bodyguard menu — Balanced, King's formation (default: 10, shieldbearer +
+  guard in front, archers/magi at the sides, **2 brick golems behind**), Heavy, Support,
+  Archers, Beasts, **Five Wardens**, **Giant Protectors** (5). Counts and "how many stay"
+  run to 40; "Send units at the foe" detaches everyone but those who stay.
+- **Formation following through portals:** guards hold slots around the King (front pair,
+  sides, brick golems/giants aft) in *every* dimension — formation teleports them across
+  dimensions to him, and fallen guards are replaced automatically (dismissing them buys
+  3 quiet minutes). Brick golems gained the tame/follow/attack pattern they lacked.
+- **Strength:** royal household stats scaled to boss tier (serving guards: 300–1800 HP,
+  17–40 damage; new `hollow:giant_protector`, 1800 HP / 40 dmg in royal form), plus a
+  constant aura — Strength + Resistance + Regeneration on guards, and Resistance II +
+  Regeneration + Absorption + Fire Resistance on the King himself, in all dimensions.
+- **Wardens:** wild Frost Wardens already ignore your PEACE tag; now they also stop and
+  look to you when you near (Keepers script), vanilla wardens keep 40+ blocks away from
+  the King, and Frost Wardens can serve as a bodyguard preset.
+- Pack totals: 120 entities (Giant Protector added), 213 blocks.
