@@ -1,0 +1,11 @@
+{
+    "type": "module",
+    "name": "the-hollow-sim",
+    "private": true,
+    "version": "1.11.0",
+    "description": "Headless test harness for The Hollow: mocks @minecraft/server and @minecraft/server-ui so the pack scripts run under Node.",
+    "scripts": {
+        "setup": "node setup.mjs",
+        "test": "node setup.mjs && node load.mjs && node aegis.mjs && node defences.mjs && node veil.mjs"
+    }
+}
