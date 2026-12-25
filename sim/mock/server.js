@@ -340,6 +340,12 @@ export const world = {
     getDynamicProperty(id) { return mock.props.get(id); },
     setDynamicProperty(id, v) { mock.props.set(id, v); },
     getDifficulty() { return mock.difficulty; },
+    tickingAreaManager: {
+        _areas: new Set(),
+        hasTickingArea(id) { return this._areas.has(id); },
+        async createTickingArea(id) { this._areas.add(id); },
+        removeTickingArea(id) { this._areas.delete(id); },
+    },
 };
 export const system = {
     get currentTick() { return mock.tick; },

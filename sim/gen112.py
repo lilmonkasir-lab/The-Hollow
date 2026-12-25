@@ -124,6 +124,17 @@ def main():
         g = (e.get("component_groups") or {}).get(gname)
         if g:
             set_hp_atk(g, hp, atk)
+    # 1.13: gatekeepers stand their post — stroll only when roaming free; stand_guard sheds every follow posture
+    stroll = e["components"].pop("minecraft:behavior.random_stroll", {"priority": 19, "speed_multiplier": 0.7, "interval": 160})
+    e.setdefault("component_groups", {})["hollow:strolling"] = {"minecraft:behavior.random_stroll": stroll}
+    ev = e.setdefault("events", {})
+    ev["hollow:stand_guard"] = {"remove": {"component_groups": ["hollow:royal", "hollow:hired", "hollow:royal_free", "hollow:strolling"]}}
+    ev["hollow:roam_free"] = {"remove": {"component_groups": ["hollow:court", "hollow:hired", "hollow:royal"]}, "add": {"component_groups": ["hollow:royal_free", "hollow:strolling"]}}
+    for ename in ("hollow:on_tame", "hollow:serve_king", "hollow:serve_player"):
+        if ename in ev:
+            ev[ename].setdefault("remove", {}).setdefault("component_groups", [])
+            if "hollow:strolling" not in ev[ename]["remove"]["component_groups"]:
+                ev[ename]["remove"]["component_groups"].append("hollow:strolling")
     with open(os.path.join(ENT, "giant_protector.json"), "w") as f:
         json.dump(src, f, indent=4)
         f.write("\n")

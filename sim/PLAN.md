@@ -63,3 +63,22 @@ hand-placed blocks (in game those chunks are already generated).
   look to you when you near (Keepers script), vanilla wardens keep 40+ blocks away from
   the King, and Frost Wardens can serve as a bodyguard preset.
 - Pack totals: 120 entities (Giant Protector added), 213 blocks.
+
+## 1.13.0
+
+- **The Giant Upgrade** (`king.js`, `giantPieces`/`giantUpgrade`): ordered from the
+  King's Decree or the War Table's Defences page while standing at his own court, it
+  raises a greater court in place, chunk by chunk under ticking areas
+  (`withLoadedArea`), once only (`hollow:giant_upgrade` dynprop = court id). Works:
+  outer marble plaza with stone foundations and a velvet south road, a square ring
+  wall (marble bricks, gilded trim, crenels, gates on all four sides, lamps at the
+  mouths), **four giant corner towers** with turrets (crossbow, ballista, arc post,
+  sentinel) and golden spirelets, gold statues flanking the south gate, a fresh
+  defence ring on the plaza (mortar, bastion, statue, spire, horn, shrine, font,
+  traps), and **Giant Protector gatekeepers** standing post. At the Imperial Court
+  it also raises the golden crown over the Aegis and Sun Lances on the gatehouse —
+  the same crown new Imperial Courts are now born with (`grand.js`).
+- **Giant Protector posture** (`sim/gen112.py` + entity JSON): `hollow:stand_guard`
+  now sheds the follow postures; random stroll moved into a `hollow:strolling`
+  group only roam-free giants get, so gatekeepers hold their posts.
+- Tests: `sim/court.mjs` (18 checks) added; chain is load/aegis/defences/veil/guard/court.
