@@ -82,3 +82,17 @@ hand-placed blocks (in game those chunks are already generated).
   now sheds the follow postures; random stroll moved into a `hollow:strolling`
   group only roam-free giants get, so gatekeepers hold their posts.
 - Tests: `sim/court.mjs` (18 checks) added; chain is load/aegis/defences/veil/guard/court.
+
+## 1.14.0
+
+- **The guard walks; nobody teleports.** `guardFormation` (`king.js`) no longer ports a guard
+  into his slot every second: same-world guards now walk — their vanilla `follow_owner`
+  (pathfinding) brings them to the King and a gentle script shove biases each toward his
+  place (brick golems aft, shieldbearers ahead). Teleports remain only across dimensions
+  and two announced rescues: left >48 blocks behind, or wedged fast (>9 from the King,
+  >7 from his place, unmoving through three 1-second checks). Entity files: base
+  `random_stroll` moved into a `hollow:strolling` group only `roam_free` gets (the
+  wander-off), and every `follow_owner` now has `can_teleport: false` (vanilla
+  pet-teleport was the other half of the popping). All ten household types; recorded in
+  `sim/gen112.py`. Tests: `guard.mjs` reworked (16 checks; mock gained teleport recording
+  and velocity integration).

@@ -24,6 +24,7 @@ export const mock = {
     particles: [],
     sounds: [],
     titles: [],
+    tps: [],
     actions: [],
     errors: [],
     forms: [],
@@ -222,14 +223,14 @@ function makeEntity(type, loc, dim, isPlayer) {
         getEffect(id) { const v = e.effects.get(id); return v ? { typeId: id, duration: v.duration, amplifier: v.amplifier ?? 0 } : undefined; },
         getEffects() { return [...e.effects.entries()].map(([typeId, v]) => ({ typeId, duration: v.duration, amplifier: v.amplifier ?? 0 })); },
         removeEffect(id) { e.effects.delete(id); },
-        applyKnockback() { },
-        applyImpulse() { },
+        applyKnockback(dir, power = 0) { e.vel.x += (dir?.x ?? 0) * power * 0.35; e.vel.z += (dir?.z ?? 0) * power * 0.35; },
+        applyImpulse(v) { e.vel.x += v?.x ?? 0; e.vel.y += v?.y ?? 0; e.vel.z += v?.z ?? 0; },
         setOnFire(s) { e.fire = s; },
         remove() { e.valid = false; },
         getHeadLocation() { return { x: e.location.x, y: e.location.y + 1.6, z: e.location.z }; },
         getVelocity() { return e.vel; },
         getGameMode() { return e.gamemode; },
-        teleport(l, opts) { e.location = { x: l.x, y: l.y, z: l.z }; if (opts?.dimension) e.dimension = opts.dimension; },
+        teleport(l, opts) { mock.tps.push({ typeId: e.typeId, from: { ...e.location }, to: { x: l.x, y: l.y, z: l.z }, dimension: opts?.dimension?.id }); e.location = { x: l.x, y: l.y, z: l.z }; if (opts?.dimension) e.dimension = opts.dimension; },
         playSound() { },
         addExperience() { },
         getViewDirection() { return { x: 0, y: 0, z: 1 }; },
@@ -418,6 +419,21 @@ export function tick(n = 1) {
                 }
             }
         }
+        // bodies in motion: impulses and knockbacks carry entities along, ground friction bleeding off speed
+        for (const dim of mock.dims.values())
+            for (const e of dim.entities) {
+                if (!e.valid || (!e.vel.x && !e.vel.y && !e.vel.z))
+                    continue;
+                e.location.x += e.vel.x;
+                e.location.y += e.vel.y;
+                e.location.z += e.vel.z;
+                e.vel.x *= 0.82;
+                e.vel.y *= 0.82;
+                e.vel.z *= 0.82;
+                if (Math.abs(e.vel.x) < 0.002) e.vel.x = 0;
+                if (Math.abs(e.vel.y) < 0.002) e.vel.y = 0;
+                if (Math.abs(e.vel.z) < 0.002) e.vel.z = 0;
+            }
         // keep only valid players
         mock.players = mock.players.filter((p) => p.valid);
     }

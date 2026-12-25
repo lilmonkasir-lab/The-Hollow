@@ -167,6 +167,37 @@ def main():
             f.write(add)
     print("giant_protector created")
 
+    # 1.14: the household walks its posts — no wandering off, no teleporting at the King.
+    # follow_owner must never teleport (can_teleport False: vanilla pet-teleport was half the popping),
+    # and random stroll leaves base components for a hollow:strolling group only roam_free giants/guards get.
+    for fname in list(STATS.keys()) + ["giant_protector"]:
+        path = os.path.join(ENT, fname + ".json")
+        doc = json.load(open(path))
+        e = doc["minecraft:entity"]
+        comps = e.setdefault("components", {})
+        groups = e.setdefault("component_groups", {})
+        events = e.setdefault("events", {})
+        if "minecraft:behavior.random_stroll" in comps:
+            groups.setdefault("hollow:strolling", {})["minecraft:behavior.random_stroll"] = comps.pop("minecraft:behavior.random_stroll")
+        groups.setdefault("hollow:strolling", {"minecraft:behavior.random_stroll": {"priority": 19, "speed_multiplier": 0.7, "interval": 160}})
+        for grp in groups.values():
+            fo = grp.get("minecraft:behavior.follow_owner")
+            if fo is not None:
+                fo["can_teleport"] = False
+        if "hollow:roam_free" in events:
+            add = events["hollow:roam_free"].setdefault("add", {}).setdefault("component_groups", [])
+            if "hollow:strolling" not in add:
+                add.append("hollow:strolling")
+        for ename in ("hollow:serve_king", "hollow:serve_player", "hollow:on_tame", "hollow:stand_guard"):
+            if ename in events:
+                rem = events[ename].setdefault("remove", {}).setdefault("component_groups", [])
+                if "hollow:strolling" not in rem:
+                    rem.append("hollow:strolling")
+        with open(path, "w") as f:
+            json.dump(doc, f, indent=4)
+            f.write("\n")
+        print("walks, never teleports:", fname)
+
 
 if __name__ == "__main__":
     main()
