@@ -179,3 +179,25 @@ hand-placed blocks (in game those chunks are already generated).
   one emergency brake, as before.)
 - Tests: `sim/everward.mjs` (18 checks); `sim/defences.mjs` updated to the
   new law. Full suite 137/137.
+
+## 1.19.0
+
+- **Bug hunt: stray blocks inside the court.** Found and fixed:
+  - **The Ascendant lamp line** (`king.js`): one mistyped lamp-post `box()`
+    in `ascendantPieces` (3rd/4th args swapped) normalised into a strip —
+    a line of imperial lamps floating across the whole moat at +3 whenever
+    the Ascendant Court was raised. Fixed the call; courts already built
+    with it are swept clean by `sweepCourt` (king.js tick): while the King
+    is near his court, stray lamps on that line (except the intended ±4
+    posts) and ceiling decor over the court are quietly removed, a
+    chunk-slice at a time.
+  - **Ceiling decor over courts** (`worldgen.js`): stalactites, hanging
+    icicles/crystals, trailing vines and giant glowcaps were not gated near
+    structures the way spires/props/flora were, so they dripped into the
+    airspace over every court and arena. All now suppressed near arenas.
+  - Polish from the same audit: Everward sky-bridge support pillars now
+    meet the Crownworks wall (were floating 2 blocks off it); the Imperial
+    sky-crown's gold supports now run down to the keep (were floating).
+- Audit method kept in-repo: `sim/audit.mjs` (box() arg counts, blueprint/
+  piece strip detection, full-court stray scan). Tests: `sim/bugs.mjs`
+  (7 checks). Full suite 144/144.
