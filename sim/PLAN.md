@@ -201,3 +201,30 @@ hand-placed blocks (in game those chunks are already generated).
 - Audit method kept in-repo: `sim/audit.mjs` (box() arg counts, blueprint/
   piece strip detection, full-court stray scan). Tests: `sim/bugs.mjs`
   (7 checks). Full suite 144/144.
+
+## 1.20.0
+
+- **Bug hunt round two.** Found and fixed:
+  - **Untameable royals** (brick_golem, frost_warden): their
+    `minecraft:tameable` was an empty `{}` in every component group
+    (written by gen112's template), so no royal sigil could ever tame them,
+    unlike every sibling. Court group now carries a proper tameable
+    (sigil + `hollow:on_tame`); the empty components are gone from the
+    follow groups; gen112's template fixed to match. Regression check in
+    `sim/bugs.mjs` (no empty tameable anywhere in the pack).
+  - War Table Aegis status no longer speaks of the dome "breaking" —
+    since 1.18 it cannot; stale comment cleaned up too.
+  - Swept clean: all pack JSON parses; all 230 blocks have BP files,
+    blocks.json entries, terrain textures and language names; all B/E/I
+    references resolve; defence factory arguments all in order.
+- **Court Furnishings** (`king.js`, NOT a bigger court): ordered from the
+  Decree or War Table at the King's own Imperial/Grand Court
+  (`hollow:furnished` dynprop), the builders fill the empty parade wards
+  inside the existing walls: **market square** (fountain, four stalls with
+  chests/barrels, two gun turrets), **stables** (two fenced pens with
+  troughs and hay, two court horses, a stable hound), a **library**
+  (rune-shelf rows, lectern, enchanting table, velvet rug), a **shrine of
+  the dawn** (dawn shrine on a dais, pews, war banners, wishing font — all
+  working defences), and **gun pits** flanking the palace door. Keepers
+  take posts (shrine keeper, market guard…). Tests: `sim/furnish.mjs`
+  (17 checks). Full suite 162/162.

@@ -5,6 +5,8 @@
  *     generated court must contain nothing above its floor that the blueprint did not put there.
  *  3. Courts already built with the strays get swept clean while the King is near: the stray lamp line
  *     and ceiling crystals vanish, the intended lamp posts remain. */
+import fs from "node:fs";
+import path from "node:path";
 import { addPlayer, boot, mock, report, tick } from "./mock/server.js";
 
 await boot();
@@ -72,6 +74,23 @@ for (let i = 0; i < 300 && (!sweptLamps || !sweptCrystal); i++) {
 }
 const postKept = blockAt(604, f + 3, 600 + M3) === B.imperialLamp;
 
+// every tameable royal must actually be tameable: an empty minecraft:tameable {} (the brick golem and the
+// frost warden had one) means no royal sigil ever works on them, unlike every sibling
+const emptyTameable = [];
+for (const file of fs.readdirSync(path.join(BP, "entities")).filter((x) => x.endsWith(".json"))) {
+    const doc = JSON.parse(fs.readFileSync(path.join(BP, "entities", file), "utf8"));
+    const walk = (o) => {
+        if (o && typeof o === "object") {
+            for (const [k, v] of Object.entries(o)) {
+                if (k === "minecraft:tameable" && (!v || Object.keys(v).length === 0))
+                    emptyTameable.push(file);
+                walk(v);
+            }
+        }
+    };
+    walk(doc);
+}
+
 const ok = report("bugs", [
     [lampStrips === 0, "no Ascendant lamp piece spans more than one block (the moat lamp line is gone)", lampStrips],
     [strays === 0, "a freshly generated court holds nothing above its floor the blueprint did not put there", strays],
@@ -79,6 +98,7 @@ const ok = report("bugs", [
     [sweptLamps, "the sweep clears the stray lamp line from a court built before 1.19"],
     [sweptCrystal, "the sweep clears ceiling crystals hanging over the court"],
     [postKept, "the sweep leaves the intended lamp posts standing"],
+    [emptyTameable.length === 0, "no entity carries an empty minecraft:tameable (brick golem and frost warden fixed)", emptyTameable],
     [mock.errors.length === 0, "no errors raised along the way", mock.errors.slice(0, 3)],
 ]);
 process.exit(ok ? 0 : 1);

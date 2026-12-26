@@ -55,7 +55,6 @@ def follow_set(hp, atk, melee, speed=1.25):
     g = {
         "minecraft:is_tamed": {},
         "minecraft:sittable": {},
-        "minecraft:tameable": {},
         "minecraft:behavior.follow_owner": {"priority": 6, "speed_multiplier": speed, "start_distance": 8, "stop_distance": 3, "can_teleport": True},
         "minecraft:behavior.owner_hurt_by_target": {"priority": 1},
         "minecraft:behavior.owner_hurt_target": {"priority": 2},
@@ -72,7 +71,7 @@ def follow_set(hp, atk, melee, speed=1.25):
 def add_royal_pattern(e, hp, atk, melee, speed=1.25):
     """court (tameable) / royal / royal_free / hired groups + events, following the royal_guard pattern."""
     groups = e.setdefault("component_groups", {})
-    groups["hollow:court"] = {"minecraft:tameable": {}}
+    groups["hollow:court"] = {"minecraft:tameable": {"probability": 0.35, "tame_items": ["hollow:royal_sigil"], "tame_event": {"event": "hollow:on_tame", "target": "self"}}}
     groups["hollow:royal"] = follow_set(hp, atk, melee, speed)
     groups["hollow:royal_free"] = follow_set(hp, atk, melee, speed)
     groups["hollow:hired"] = follow_set(round(hp * 0.7), round(atk * 0.75) if atk else None, melee, speed)
