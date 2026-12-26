@@ -228,3 +228,21 @@ hand-placed blocks (in game those chunks are already generated).
   working defences), and **gun pits** flanking the palace door. Keepers
   take posts (shrine keeper, market guard…). Tests: `sim/furnish.mjs`
   (17 checks). Full suite 162/162.
+
+## 1.21.0
+
+- **The Palace Wings** (`king.js`): the palace itself made bigger — not
+  the court walls. Ordered from the Decree or the War Table at the King's
+  own Imperial/Grand Court (`hollow:palace_wings` dynprop), the builders
+  raise a full wing on each side of the hall, **structure-block style**:
+  the whole wing volume is cleared to air first, so whatever stood there
+  before is deleted and nothing ends up inside the building. Corridors
+  are cut through the hall wall to join them. **East: the bathhouse** —
+  sunken marble baths with real water, a cauldron row, towel bench, an
+  ember-brazier hearth (working defence), velvet runner. **West: the
+  royal bedroom** — canopied great bed, guest bed, chest wardrobe, rune
+  shelves, a fallen star on the dressing table, velvet carpet. The hall
+  itself gains a dining table and treasure displays. Keepers take posts:
+  Bath Keeper (Magus), Bedroom Guard (Royal Guard), and on the Imperial
+  court the Jester. Once only. Tests: `sim/palace.mjs` (15 checks, incl.
+  the stray-block clear). Full suite 177/177.
