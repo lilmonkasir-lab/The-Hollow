@@ -246,3 +246,21 @@ hand-placed blocks (in game those chunks are already generated).
   Bath Keeper (Magus), Bedroom Guard (Royal Guard), and on the Imperial
   court the Jester. Once only. Tests: `sim/palace.mjs` (15 checks, incl.
   the stray-block clear). Full suite 177/177.
+
+## 1.22.0
+
+- **Twenty new entities — the Night Court** (`sim/gen122.py`, built from
+  the proven templates like gen112's Giant Protector): six heavies
+  (Obsidian Colossus, Iron Bastion, Thorn Warden, Grave Warden, Ember
+  Titan, Tempest Titan), five knights (Void Reaver, Night Knight, Thorn
+  Knight, Gilded Lancer, Dusk Duelist), the Husk Hound, four archers
+  (Void, Gale, Ember, Thorn) and four fliers (Night Griffin, Frost
+  Griffin, Ember Phoenix, Storm Condor). Every one is a proper royal:
+  real royal-sigil tameable in the court group (never an empty one),
+  walks in formation (`follow_owner` can_teleport=false) in hired/royal
+  tiers with stats scaled to its base, strolls when off duty, is
+  spawnable + summonable with its own spawn egg, and is named in
+  `E`/`ROYAL`/the language file. Two new bodyguard corps presets muster
+  them — **The Night Court** (heavies and knights) and the **Stormwing
+  host** (archers, fliers, hounds); the old presets are untouched.
+  Tests: `sim/entities.mjs` (7 checks). Full suite 184/184.
