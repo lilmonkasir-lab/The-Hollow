@@ -1,6 +1,6 @@
 /** Defences test: the sentry turret shoots, the ember ward burns, spike/caltrop traps only bite foes,
  *  the cleansing font washes curses off allies, the storm spire's shot leaps, and the War Table
- *  resting order (giveDefences off) stops everything. */
+ *  and by the King's law (1.18) a resting order is refused outright — the guns never rest. */
 import { addPlayer, boot, mock, report, stepOn, tick } from "./mock/server.js";
 
 await boot();
@@ -52,13 +52,13 @@ const f6 = foe(68, 1);
 tick(40);
 const chained = f5.hp <= 15 && f6.hp < 20;
 
-// resting order stops the turret cold
+// by the King's law a resting order is refused outright: the turret never rests
 const { giveDefences } = await import("/home/user/hollowkit/pack/TheHollowBP/scripts/defences.js");
 giveDefences({ on: 0 });
 const f7 = foe(12, 0);
 const f7hp = f7.hp;
 tick(45);
-const rested = f7.hp === f7hp;
+const rested = f7.hp < f7hp;
 giveDefences({ on: 1 });
 
 const ok = report("defences", [
@@ -69,6 +69,6 @@ const ok = report("defences", [
     [burst, "caltrop_den bites the trespasser and its neighbour", { f3: f3.hp, f4: f4.hp }],
     [cleansed, "cleansing_font washes poison and slowness off an ally"],
     [chained, "storm_spire chain shot leaps to the second rebel", { f5: f5.hp, f6: f6.hp }],
-    [rested, "resting order (sense of the War Table) stops the turret", f7.hp],
+    [rested, "a resting order is refused by law: the turret fires on", f7.hp],
 ]);
 process.exit(ok ? 0 : 1);

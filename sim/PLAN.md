@@ -153,3 +153,29 @@ hand-placed blocks (in game those chunks are already generated).
   road traps beyond the wall; the tallest gold gate statues; two more Giant
   Protector gatekeepers. The Aegis dome grows again ((R+52)×1.24) to cover it.
 - Tests: `sim/crownworks.mjs` (18 checks).
+
+## 1.18.0
+
+- **The Everward Court** (`king.js`, stage five): a fourth great ring beyond
+  the Crownworks (`hollow:everward` dynprop; auto-raises Crownworks →
+  Undercroft → Ascendant → Giant first). Outermost plaza + roads to R+66;
+  a **water moat** at R+54 with trapped marble bridges and lamp posts; a
+  fourth wall 11 high at R+58 with guns along the walk and gold statues at
+  the south gate; corner **mega-towers 59 tall** (Static Lance / King's
+  Spear / Sky Fang / Cluster Mortar under gold finials); **sky bridges**
+  bound between the Crownworks mega-towers at +44/+45 with guns mid-span,
+  lamps, railings and support pillars; eight **ward pylons** with
+  never-sleeping Sun Lances at the plaza corners; road traps beyond the
+  wall; banner poles; two more Giant Protector gatekeepers (ten a court).
+  Imperial: a floating **sky-crown** above the palace (Sky Fangs at the
+  corners, a Sun Lance at its heart); plain court: a great gun deck at +76
+  on four tall pylons. The dome grows to (R+70)×1.24.
+- **Protection by law, forever** (`defences.js`, `bulwark.js`): the court's
+  protection can **never** be turned off again. `defencesOn()` is always
+  true and `giveDefences()` refuses a resting order; the Aegis is forced
+  Always-Up and the Sun Lances always burn whatever any older world stored;
+  the dome can be spent but never breaks; the War Table's off-toggles are
+  replaced by statements of law. (The `hollow:quiet` scriptevent remains the
+  one emergency brake, as before.)
+- Tests: `sim/everward.mjs` (18 checks); `sim/defences.mjs` updated to the
+  new law. Full suite 137/137.
