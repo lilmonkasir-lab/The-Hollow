@@ -139,3 +139,17 @@ hand-placed blocks (in game those chunks are already generated).
   with crossbows flanking, and at the Imperial palace door ember sprayers +
   static lances.
 - Tests: `sim/undercroft.mjs` (17 checks).
+
+## 1.17.0
+
+- **The Crownworks** (`king.js`, stage four): a third great ring beyond the
+  Ascendant bailey (`hollow:crownworks` dynprop; auto-raises Undercroft →
+  Ascendant → Giant first). Outer plaza to R+50; a **lava moat** at R+34 with
+  marble bridges (trapped decks); a third wall 10 high at R+42 with guns
+  along the walk; **mega-towers** at the corners (47 tall; King's Spear /
+  Sky Fang / Cluster Mortar / Static Lance); **forward watchtowers** beyond
+  the wall; sky pylons with guns over the old square (Imperial: a **keep**
+  grown from the crown, King's Spear on its battlements, lamp at +72);
+  road traps beyond the wall; the tallest gold gate statues; two more Giant
+  Protector gatekeepers. The Aegis dome grows again ((R+52)×1.24) to cover it.
+- Tests: `sim/crownworks.mjs` (18 checks).
