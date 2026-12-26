@@ -32,7 +32,7 @@ const ok = report("load", [
     [state.componentsRegistered === true, "components registered at startup", state.startupError],
     [entities >= EXPECTED.entities, `entity types >= ${EXPECTED.entities}`, entities],
     [blocks >= EXPECTED.blocks, `block types >= ${EXPECTED.blocks}`, blocks],
-    [blocks === 213, "block types exactly 213 (185 + 28 new)", blocks],
+    [blocks === 230, "block types exactly 230 (185 + 28 + 17 new)", blocks],
     [items >= EXPECTED.items, `item types >= ${EXPECTED.items}`, items],
     [mock.blockComps.has("hollow:sun_lance"), "hollow:sun_lance registered"],
     [mock.blockComps.has("hollow:aegis"), "hollow:aegis registered"],

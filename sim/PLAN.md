@@ -96,3 +96,28 @@ hand-placed blocks (in game those chunks are already generated).
   pet-teleport was the other half of the popping). All ten household types; recorded in
   `sim/gen112.py`. Tests: `guard.mjs` reworked (16 checks; mock gained teleport recording
   and velocity integration).
+
+## 1.15.0
+
+- **The Ascendant Court** (`king.js`, stage two of the court-raising pattern):
+  a second one-time order (Decree + War Table Defences page; raises the Giant
+  ring first if needed, `hollow:court_ascendant` dynprop) that takes the court
+  way bigger again — outer bailey plaza to R+30, a water moat ring with
+  bridged roads (trapped decks), a second ring wall 8 high at R+22 lined with
+  new guns, four great corner bastions 34 tall (Sky Fang / King's Spear /
+  Cluster Mortar / Static Lance on top), taller gold gate statues, banner
+  poles, two more Giant Protector gatekeepers, and at the Imperial Court a
+  sky-spire over the crown with a Sun Lance at its peak and guns at the crown
+  corners. The Aegis dome stretches to cover the ascendant court.
+- **Seventeen new offences** (`sim/gen115.py` blocks + 6 new factories in
+  `defences.js`): sky_fang (anti-air), hail_spitter (rapid), king_spear
+  (55-range siege turret), cluster_mortar (densest-huddle AoE), rime_spike /
+  ember_sprayer / venom_spitter (effect turrets), static_lance (4-jump chain),
+  doom_beacon (marking pulse), crush_hammer (launch pulse), maw_trap (pulling
+  trap), sun_spike (heavy fire trap), storm_caller (random lightning pulse),
+  furnace_vent (hot zone), trident_post (3-target fan), headsman (targets the
+  mightiest foe), frost_nova (nova pulse). All craftable; 230 block types.
+- Also fixed: the War Table's Giant Upgrade button never actually landed in
+  1.13.0 (import yes, button no) — restored, beside the Ascendant one.
+- Tests: `sim/ascendant.mjs` (24 checks: registration, six factory behaviours,
+  end-to-end raises on plain + imperial courts incl. auto-Giant-first).
