@@ -121,3 +121,21 @@ hand-placed blocks (in game those chunks are already generated).
   1.13.0 (import yes, button no) — restored, beside the Ascendant one.
 - Tests: `sim/ascendant.mjs` (24 checks: registration, six factory behaviours,
   end-to-end raises on plain + imperial courts incl. auto-Giant-first).
+
+## 1.16.0
+
+- **The Undercroft** (`king.js`, stage three): ordered from the Decree or the
+  War Table (raises Ascendant, then Giant, first if absent;
+  `hollow:undercroft` dynprop). A buried prison level dug beneath the court,
+  reached by a marble stair east of the south road under a gilded housing:
+  guard post at the foot (sentinel + crossbow), armoury (anvil, grindstone,
+  iron), pillared hall with velvet runner, **two barred cells** (iron bars +
+  iron doors, bunks, cauldrons), and a **vault** at the north end (iron gate,
+  chests, trapped chests, gold piles, beacon). Two more Giant Protectors
+  guard the stair head.
+- **Guns about the doors** (same upgrade): sun spike + maw trap on the Giant
+  south-gate road, hail spitters flanking that gate, cluster mortars on
+  plinths + tridents at the outer south gate, maw trap at the stair mouth
+  with crossbows flanking, and at the Imperial palace door ember sprayers +
+  static lances.
+- Tests: `sim/undercroft.mjs` (17 checks).
