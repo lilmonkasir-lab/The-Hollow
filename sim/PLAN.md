@@ -264,3 +264,28 @@ hand-placed blocks (in game those chunks are already generated).
   them — **The Night Court** (heavies and knights) and the **Stormwing
   host** (archers, fliers, hounds); the old presets are untouched.
   Tests: `sim/entities.mjs` (7 checks). Full suite 184/184.
+
+## 1.23.0
+
+- **Two new biomes** — **the Drowned Deep** and **the Weft** — carved by
+  a third axis in `climate.js` (young-land mechanism, so the pre-1.9 map
+  that decides where places stand is untouched: outer regions still rule
+  where they always did). Drowned: black sculk soil over prismstone,
+  azure veins, bog iron, reeds and glass lilies, lantern light. Weft:
+  silk-block soil under silent-brick rock, cocoon drips, tendrils, pale
+  and quiet. Both ship real Bedrock biome definitions (BP + RP client
+  biomes with their own sky/water/weather), their own fog pairs
+  (`fog_drowned`, `fog_weft` + `_near`), ambience entries (name banner,
+  motes, air), themed spawn waves, and journal places. `LAND` palettes
+  flow through places/youngs/structures generically.
+- **27 new world features.** Props (`detail.js`): coralspray, kelpstand,
+  pearlbed, ruinpillar, silkpillar, cocoonpile, webarch, bonechime,
+  runestone, mushroomring, deadwood, frostgarden, emberrose, petalring,
+  glassfield, ambergeode, toadstoolring, snowmantle. Big wilds
+  (`wilds.js`): coralhead, kelpforest (stands in shallow water), silkspire,
+  weavernest, runecircle, slagspires. Ceiling (`worldgen.js`): drowned
+  hanging-moss curtains, weft hanging cocoons, storm charged-crystal
+  ceiling sparks. All inherit the existing gates (never over courts,
+  arenas, shrines or built places). Tests: `sim/world.mjs` (17 checks —
+  land distribution, outer-region invariance, palettes, registries,
+  occurrence scans in the new lands). Full suite 201/201, audit clean.
